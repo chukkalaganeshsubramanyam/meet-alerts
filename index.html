@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meet Alerts</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f24">
+<link rel="apple-touch-icon" href="apple-touch.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--tx:#eef1fb;--mut:#93a0c4;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b0f24;color:var(--tx);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden;position:relative}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+.o1{width:300px;height:300px;background:#6366f1;top:-80px;left:-90px}.o2{width:280px;height:280px;background:#c026d3;top:260px;right:-120px;animation-delay:-5s}.o3{width:260px;height:260px;background:#0ea5e9;bottom:-90px;left:-60px;animation-delay:-9s}
+@keyframes float{50%{transform:translate(30px,-40px) scale(1.12)}}
+main{position:relative;z-index:1;max-width:480px;margin:auto;padding:28px 18px 40px}
+.hero{text-align:center;padding:10px 0 22px}
+.bell{width:104px;height:104px;margin:0 auto 18px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#a855f7);box-shadow:0 18px 50px #7c6cff88,inset 0 1px 0 #fff4;position:relative}
+.bell::before,.bell::after{content:'';position:absolute;inset:-6px;border-radius:40px;border:2px solid #a78bfa;opacity:0;animation:wave 3s ease-out infinite}.bell::after{animation-delay:1.5s}
+@keyframes wave{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.bell svg{width:54px;height:54px;fill:#fff;transform-origin:50% 10%;animation:ring 3.2s ease-in-out infinite}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(16deg)}66%{transform:rotate(-14deg)}72%{transform:rotate(9deg)}78%{transform:rotate(-5deg)}84%{transform:rotate(0)}}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:4px 0 14px}
+#chip{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:14px;backdrop-filter:blur(10px)}
+#chip i{width:9px;height:9px;border-radius:50%;background:#94a3b8}#chip.on i{background:#34d399;box-shadow:0 0 12px #34d399;animation:pl 1.5s infinite}
+@keyframes pl{50%{opacity:.4;transform:scale(1.4)}}
+.card{margin-bottom:16px;padding:18px;border-radius:30px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 10px 40px #0006;animation:up .5s both}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 4px 14px #7c6cff77}
+.step b{font-size:17px}.card p{margin:0 0 12px;color:var(--mut);font-size:15px}
+button{width:100%;padding:16px;border:0;border-radius:99px;font:700 16px inherit;color:#fff;cursor:pointer;margin-top:8px;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 12px 30px #7c6cff66;transition:.2s}
+button:active{transform:scale(.97)}button.s{background:var(--glass);border:1px solid var(--line);box-shadow:none}
+button.ok{background:linear-gradient(135deg,#10b981,#34d399);box-shadow:0 12px 30px #10b98166}
+textarea{width:100%;height:96px;resize:none;border-radius:22px;padding:14px;background:rgba(5,8,20,.55);border:1px solid var(--line);color:#c7d2fe;font:12px ui-monospace,Consolas,monospace;outline:none}
+#msg{margin:10px 4px 0;min-height:22px;color:#fcd34d;font-size:14px}#ios{margin-top:8px;padding:12px 14px;border-radius:20px;background:#fbbf2418;border:1px solid #fbbf2440;font-size:14px;color:#fde68a}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main>
+  <div class="hero">
+    <div class="bell"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+    <h1>Meet Alerts</h1><div class="sub">Know the moment your keyword is spoken</div>
+    <span id="chip"><i></i><span id="chipt">Not linked yet</span></span>
+  </div>
+  <div class="card"><div class="step"><div class="num">1</div><b>Allow alerts</b></div>
+    <p>Let this phone receive alerts from your laptop.</p>
+    <button id="en">Enable alerts</button><div id="msg"></div>
+    <div id="ios" hidden>On iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open the app from your home screen (iOS 16.4 or newer).</div></div>
+  <div class="card" id="c2" hidden><div class="step"><div class="num">2</div><b>Link your laptop</b></div>
+    <p>Copy this code and paste it in the extension under Settings, Phone code.</p>
+    <textarea id="code" readonly></textarea>
+    <button id="cp">Copy code</button><button class="s" id="t">Send myself a test alert</button></div>
+  <div class="card" id="c3" hidden><div class="step"><div class="num">★</div><b>Install as an app</b></div>
+    <p>Add Meet Alerts to your home screen for the best experience.</p><button class="s" id="inst">Install app</button></div>
+  <div class="foot">Alerts are end-to-end encrypted. No account needed.</div>
+</main>
+<script>
+const KEY='BGTFRBL5R67ETRJYrDAxwE0NeZalLQVQmiGU8mN8_czDtW0OpsDqZxJpozidT1ZnpY9kWhdpC5AxXTIY5Yzh69E';
+const $=id=>document.getElementById(id), msg=t=>$('msg').textContent=t, buzz=n=>navigator.vibrate&&navigator.vibrate(n);
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+const linked=()=>{$('chip').classList.add('on');$('chipt').textContent='Alerts enabled';};
+if(!('PushManager' in window)) $('ios').hidden=false;
+let dip; addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('c3').hidden=false;});
+$('inst').onclick=async()=>{if(dip){dip.prompt();dip=null;$('c3').hidden=true;}};
+async function show(){
+  const reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(!sub) return;
+  const j=sub.toJSON(); $('code').value=btoa(JSON.stringify({endpoint:j.endpoint,keys:j.keys})); $('c2').hidden=false; linked();
+}
+$('en').onclick=async()=>{
+  buzz(15);
+  try{
+    if(!('serviceWorker' in navigator)||!('PushManager' in window)){$('ios').hidden=false;return msg('Alerts are not supported here yet. See the note below.');}
+    const reg=await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    if(await Notification.requestPermission()!=='granted') return msg('Notifications are blocked. Allow them in your phone settings for this site.');
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)});
+    await show(); msg(''); buzz([30,40,30]); $('en').textContent='Alerts enabled ✓'; $('en').classList.add('ok');
+  }catch(e){msg('Error: '+e.message);}
+};
+$('cp').onclick=async()=>{
+  const t=$('code'); t.select();
+  try{await navigator.clipboard.writeText(t.value);}catch(_){document.execCommand('copy');}
+  $('cp').textContent='Copied ✓'; $('cp').classList.add('ok'); buzz(20);
+  setTimeout(()=>{$('cp').textContent='Copy code';$('cp').classList.remove('ok');},2000);
+};
+$('t').onclick=async()=>{const r=await navigator.serviceWorker.ready;r.showNotification('Meet Alerts',{body:'Test alert: this is how it will look',icon:'icon-192.png',vibrate:[200,100,200]});buzz(15);};
+if('serviceWorker' in navigator&&'PushManager' in window&&Notification.permission==='granted') show().catch(()=>{});
+</script></body></html>
